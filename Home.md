@@ -1,7 +1,8 @@
 Welcome to the tec-travel-sales-man wiki!
 
 
-## Shor's Algorithm is a quantum algorithm, discovered by mathematician Peter Shor in 1994, that efficiently solves the problem of integer factorization. This means it can find the prime factors of a large integer much faster than the best-known classical algorithms. The significance of Shor's Algorithm is profound because it can break widely used forms of public-key cryptography, such as RSA, which rely on the difficulty of factorization as a security mechanism.
+## Shor's Algorithm 
+is a quantum algorithm, discovered by mathematician Peter Shor in 1994, that efficiently solves the problem of integer factorization. This means it can find the prime factors of a large integer much faster than the best-known classical algorithms. The significance of Shor's Algorithm is profound because it can break widely used forms of public-key cryptography, such as RSA, which rely on the difficulty of factorization as a security mechanism.
 
 Here’s a simplified explanation of how Shor's Algorithm works:
 
