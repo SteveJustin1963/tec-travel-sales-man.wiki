@@ -64,3 +64,38 @@ To understand the algorithm, consider trying to factorize a number \(N\) with \(
 
 Pollard's Rho is a foundational tool in the field of computational number theory and cryptography, illustrating how heuristic and probabilistic methods can tackle problems that are infeasible to solve through brute force or deterministic algorithms.
 
+## General Number Field Sieve
+The General Number Field Sieve (GNFS) is the most efficient classical algorithm known for factoring large integers, particularly those beyond 100 digits. It's an advanced algorithm that improves upon earlier factoring methods like the Quadratic Sieve for very large numbers. GNFS is used in cryptography, especially for testing the strength of encryption algorithms like RSA, where the security depends on the difficulty of factoring large composite numbers.
+
+### Overview of the Algorithm
+
+The GNFS algorithm works by exploiting properties of number fields, a concept from algebraic number theory. The process involves several complex steps that can be broadly summarized as follows:
+
+1. **Polynomial Selection**: Choose two polynomials with a common root modulo the number \(N\) to be factored. This step is crucial for setting up the rest of the algorithm, as it determines the efficiency and success of the factorization.
+
+2. **Sieving**: Use the selected polynomials to find smooth numbers over two number fields. A smooth number is one that factors completely into small primes from a predetermined list. This step is computationally intensive and is where most of the algorithm's runtime is spent.
+
+3. **Matrix Construction**: From the smooth numbers, construct a large, sparse matrix. The rows of this matrix represent the algebraic and rational smooth numbers found during sieving, while the columns correspond to the prime numbers used to test for smoothness.
+
+4. **Linear Algebra**: Solve the matrix for dependencies. This step typically uses methods for solving sparse linear systems to find a non-trivial linear dependency among the rows of the matrix.
+
+5. **Square Root**: Combine the dependencies to construct two numbers whose squares are congruent modulo \(N\). This involves significant algebraic manipulation and the use of properties from algebraic number theory.
+
+6. **Factor Extraction**: Use the Euclidean algorithm to extract the greatest common divisor (GCD) of \(N\) and the difference of the square roots found in the previous step. This GCD is a non-trivial factor of \(N\).
+
+### Key Features and Challenges
+
+- **Efficiency**: GNFS is the fastest known algorithm for factoring large integers, especially those with more than 100 digits. However, "fast" is relative; factoring very large numbers can still take a significant amount of computational resources and time.
+
+- **Complexity**: The algorithm's running time is super-polynomial but sub-exponential, specifically \(L_N[1/3, c]\) for some constant \(c\), where \(L_N\) is a notation used to describe the complexity of algorithms for factoring integers and computing discrete logarithms.
+
+- **Implementation Challenges**: Implementing the GNFS involves sophisticated mathematical concepts and requires careful optimization to be practical. It's most often used in a research context or for testing the security of cryptographic systems.
+
+### Cryptographic Implications
+
+The effectiveness of the GNFS for factoring large numbers has direct implications for cryptography. RSA encryption, for example, relies on the assumption that factoring a large integer (the product of two large primes) is computationally infeasible. The development and refinement of the GNFS thus influence the selection of key sizes for RSA to ensure security against factorization attacks.
+
+### Conclusion
+
+The General Number Field Sieve represents a pinnacle of collaborative effort in computational number theory and cryptography, embodying both the power and the limitations of current technology for solving one of the oldest problems in mathematics: factoring integers. Its development and ongoing improvements continue to push the boundaries of what numbers are considered safe from factorization, directly impacting the field of cryptography.
+
